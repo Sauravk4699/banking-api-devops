@@ -9,7 +9,6 @@ on:
 permissions:
   contents: read
   packages: write
-      
 
 jobs:
   build-and-test:
@@ -38,17 +37,19 @@ jobs:
         run: docker build -t banking-api:ci .
 
       - name: Login to GHCR
+        if: github.event_name == 'push'
         uses: docker/login-action@v3
         with:
-         registry: ghcr.io
-         username: ${{ github.actor }}
-         password: ${{ secrets.GITHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build and push Docker image
+        if: github.event_name == 'push'
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           tags: |
-           ghcr.io/${{ github.repository_owner }}/banking-api-devops:${{ github.sha }}
-           ghcr.io/${{ github.repository_owner }}/banking-api-devops:latest
-        
+            ghcr.io/${{ github.repository_owner }}/banking-api-devops:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/banking-api-devops:latest
