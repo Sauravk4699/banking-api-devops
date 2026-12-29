@@ -24,3 +24,11 @@ def health_check():
     return{
         "status": "UP"
     }
+    
+@app.get("/version")
+def get_version():
+    return {
+        "application": "Banking API",
+        "version": "2.0.0",
+        "status": "running"
+    }
