@@ -6,3 +6,13 @@ venv/
 .env.*
 .vscode/
 *.log
+
+
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
